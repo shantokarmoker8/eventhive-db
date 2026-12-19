@@ -17,7 +17,7 @@ inner join events as e
 order by b.id asc;
 
 
--- query 2: events with no booking history
+
 --* ================[Query 2: Events with No Booking History]================
 
 select
@@ -31,3 +31,17 @@ where not exists (
     where b.event_id = e.id
 )
 order by e.id asc;
+
+--* ================[Query 3: Available Tech Events]================
+
+
+select
+    id as event_id,
+    title,
+    available_seats,
+    price
+from events
+where category = 'tech'
+    and available_seats > 0
+    and event_date >= '2027-02-01 09:00:00+06'
+order by event_date asc, id asc;

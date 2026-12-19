@@ -15,3 +15,19 @@ inner join users as u
 inner join events as e
     on b.event_id = e.id
 order by b.id asc;
+
+
+-- query 2: events with no booking history
+--* ================[Query 2: Events with No Booking History]================
+
+select
+    e.id as event_id,
+    e.title,
+    e.category
+from events as e
+where not exists (
+    select 1
+    from bookings as b
+    where b.event_id = e.id
+)
+order by e.id asc;

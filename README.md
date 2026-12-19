@@ -16,17 +16,57 @@ Three tables form part of the database – `users`, `events`, and `bookings`.
 
 ### Design
 
-- Each user has a unique email address.
-- Users can either be attendees or event organisers.
-- Each event is organised by one user (organiser).
-- Event capacity must be greater than zero.
-- The number of available seats cannot be negative or greater than the total number of seats.
-- Ticket prices cannot be negative.
-- A booking must reserve at least one ticket.
-- Bookings may only have two statuses: confirmed or cancelled.
-- Cancelled bookings are stored in the bookings table but are not included in ticket sales or revenue calculations.
-- Booking records store the ticket price at the time of booking.
-- All tables contain automatically populated fields to record when records were created and last updated.
+**Email**
+
+Each person has their own unique email address.
+
+**Attendee and/or organiser**
+
+Users can act as attendees and/or event organisers.
+
+**Events are organised by one person**
+
+Each event is organised by one user – the event organiser.
+
+**Minimum number of places**
+
+An event must have more than 0 places.
+
+**All places available**
+
+New events have all of their places available.
+
+**Places**
+
+The number of available places cannot be less than zero or exceed the total number of places for an event.
+
+**Prices**
+
+Ticket prices cannot be negative.
+
+**At least one ticket**
+
+A booking must always reserve at least one ticket.
+
+**Confirmed and cancelled**
+
+Bookings can only be confirmed or cancelled. Cancelled bookings are stored in the bookings table but are excluded from ticket sales and revenue calculations.
+
+**Self-bookings**
+
+Users cannot book their own events.
+
+**Total cost**
+
+The total cost of a booking is equal to the number of tickets booked multiplied by the ticket price at the time of booking.
+
+**Price**
+
+The ticket price is also recorded for each booking at the time the booking is made.
+
+**Automatically populated**
+
+All tables have fields that are automatically populated to show when each record was created and last updated.
 
 ## Table Details
 
@@ -110,7 +150,7 @@ The query below combines the data from three tables – bookings, users and even
 
 ### Query 2: Unbooked Events
 
-This finds events with no bookings. Event details (ID, title and category) are shown and ordered by event ID. Events where bookings have been cancelled are excluded as they still contain booking data.
+This finds events with no booking records. Event details (ID, title and category) are shown and ordered by event ID. Events with any booking records, including cancelled bookings, are excluded as they still contain booking history.
 
 ### Query 3: Available Tech Events
 

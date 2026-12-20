@@ -160,9 +160,12 @@ This query selects upcoming tech events which still have spaces available, start
 
 This query provides information relating to confirmed bookings, number of tickets sold and money raised for each event. Only events with more than 2 confirmed bookings are returned using INNER JOIN, WHERE, GROUP BY, COUNT, SUM and HAVING. Information is sorted in descending order by money raised and then in ascending order by event ID.
 
-## Viva Video Link
+## Viva Video Links
 
-**Viva Video:** [pending]
+1. **Primary Key:** [Watch Video 1](https://drive.google.com/file/d/1FyrMURv6VYb6MxpVenHK8xc0-uesgtUJ/view?usp=sharing)
+2. **Foreign Key:** [Watch Video 2](https://drive.google.com/file/d/1UxIgYHWj9sbcanPl9spDoES1N_zP8_5S/view?usp=drive_link)
+3. **WHERE vs HAVING:** [Watch Video 3](https://drive.google.com/file/d/1Z4OQVWMPMGVTUIHlbfGhwdQn96E0snpI/view?usp=drive_link)
+4. **INNER JOIN vs LEFT JOIN:** [Watch Video 4](https://drive.google.com/file/d/1dp2GFFKwaMyZnO_bx8JvjhCLuuZpyAtO/view?usp=drive_link)
 
 ## Conclusion
 
